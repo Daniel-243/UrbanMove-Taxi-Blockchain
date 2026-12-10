@@ -1,0 +1,10 @@
+{
+  "contracts/UrbanMove.sol": {
+    "__sources__": {
+      "contracts/UrbanMove.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract UrbanMove {\r\n\r\n// possible states of the booking\r\nenum BookingStatus {\r\n    Requested,\r\n    Accepted,\r\n    Completed,\r\n    Paid,\r\n    Cancelled\r\n}\r\n\r\nstruct Booking {\r\n    uint256 bookingId;\r\n    address passenger;\r\n    address payable driver;\r\n    uint256 fare;\r\n    BookingStatus status;\r\n\r\n}\r\n\r\nuint256 public bookingCount;\r\n\r\nmapping(uint256 => Booking) public bookings;\r\n\r\n}\r\n\r\n",
+        "file": "contracts/UrbanMove.sol"
+      }
+    }
+  }
+}
