@@ -25,5 +25,21 @@ uint256 public bookingCount;
 
 mapping(uint256 => Booking) public bookings;
 
+// Create a new taxi booking
+function createBooking() public payable {
+
+    require(msg.value > 0, "Fare must be greater than zero");
+
+    bookingCount++;
+
+    bookings[bookingCount] = Booking({
+        bookingId: bookingCount,
+        passenger: msg.sender,
+        driver: payable(address(0)),
+        fare: msg.value,
+        status: BookingStatus.Requested
+    });
+}
+
 }
 
