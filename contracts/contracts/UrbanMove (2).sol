@@ -76,5 +76,50 @@ function completeJourney(uint256 _bookingId) public {
     booking.status = BookingStatus.Completed;
 }
 
+// Release the fare to the driver
+function releasePayment(uint256 _bookingId) public {
+
+    Booking storage booking = bookings[_bookingId];
+
+    require(_bookingId > 0 && _bookingId <= bookingCount,
+        "Booking does not exist");
+
+    require(msg.sender == booking.passenger,
+        "Only the passenger can release payment");
+
+    require(booking.status == BookingStatus.Completed,
+        "Journey must be completed first");
+
+    booking.status = BookingStatus.Paid;
+
+    (bool success, ) = booking.driver.call{value: booking.fare}("");
+
+    require(success, "Payment failed");
+}
+
+// Cancel a booking and refund the passenger
+function cancelBooking(uint256 _bookingId) public {
+
+    Booking storage booking = bookings[_bookingId];
+
+    require(_bookingId > 0 && _bookingId <= bookingCount,
+        "Booking does not exist");
+
+    require(msg.sender == booking.passenger,
+        "Only the passenger can cancel");
+
+    require(booking.status == BookingStatus.Requested,
+        "Only requested bookings can be cancelled");
+
+    booking.status = BookingStatus.Cancelled;
+
+    (bool success, ) = payable(booking.passenger).call{
+        value: booking.fare
+    }("");
+
+    require(success, "Refund failed");
+}
+
+
 }
 
